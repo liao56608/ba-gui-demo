@@ -1328,6 +1328,18 @@
       </div>
     </div>
 
+    <!-- 仅剩最后一次：Yes → 单按钮提醒 → OK 后继续清洁提示 -->
+    <div class="overlay" id="lastOneDlg">
+      <div class="pwbox">
+        <img class="pbg" data-a="dialog" src="data:image/webp;base64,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" alt="">
+        <div class="pwtitle" data-i18n="dialog.notice">提示</div>
+        <div class="gogbody" data-i18n="last.one">仅剩余1次治疗</div>
+        <div class="gogbtn">
+          <div class="gog-ok" onclick="closeLastOne()"><span data-i18n="btn.ok">确定</span></div>
+        </div>
+      </div>
+    </div>
+
     <!-- 进入治疗界面后的清洁/新滚轮提示（单按钮 Notice，样式同护目镜提示） -->
     <div class="overlay" id="cleanDlg">
       <div class="pwbox">
@@ -1504,6 +1516,7 @@ const I18N = {
     'auth.note':'In the actual device, the number of total treatments and Minutes per Session are hard-coded in the authorization card.',
     'sess.title':'Session Time is Up','sess.ask':'Start the next treatment?','sess.yes':'Yes','sess.no':'No',
     'auth.out':'The treatment count on this authorization card is used up. Please replace the card!',
+    'last.one':'Only 1 treatment remaining.',
     'set.language':'Language','set.volume':'Volume','set.brightness':'Light','set.sn':'Serial Number','set.version':'Version',
     'set.password':'Set Password','set.service':'Service','set.style':'Mode Change',
     'dialog.notice':'Notice','dialog.preparing':'System preparing, please wait','dialog.clearCount':'Clear the current count?',
@@ -1556,6 +1569,7 @@ const I18N = {
     'auth.note':'实际设备中，治疗总次数与单次可用时长由授权卡硬件写定，此处仅用于演示。',
     'sess.title':'本次治疗时间结束','sess.ask':'是否进行下次治疗？','sess.yes':'是','sess.no':'否',
     'auth.out':'当前授权卡治疗次数已经用完，请更换授权卡！',
+    'last.one':'仅剩余1次治疗',
     'set.language':'语言','set.volume':'音量','set.brightness':'亮度','set.sn':'序列号','set.version':'版本',
     'set.password':'修改密码','set.service':'服务','set.style':'模式切换',
     'dialog.notice':'提示','dialog.preparing':'系统准备中，请稍等','dialog.clearCount':'是否清除当前计数信息？',
@@ -1831,6 +1845,7 @@ var TimerBar = (function(){
 var sessionEnded = false;   // 本轮时间已结束、等用户决定是否继续
 var timerOn = false;        // 本轮倒计时是否已启动（本循环 count 超过 100 才启动）
 var cleanAfter = null;      // 清洁提示点「确定」后的回调
+var lastOneAfter = null;    // “仅剩1次”提醒点确定后的回调
 var FREE_PULSES = 100;      // 每轮前 100 发不计时
 
 function openAuthDlg(){
@@ -1856,6 +1871,11 @@ function showSessionEnd(){ document.getElementById('sessionDlg').classList.add('
 function hideSessionEnd(){ document.getElementById('sessionDlg').classList.remove('show'); }
 function showAuthOut(){ document.getElementById('authOutDlg').classList.add('show'); }
 function closeAuthOut(){ document.getElementById('authOutDlg').classList.remove('show'); }
+function showLastOne(){ document.getElementById('lastOneDlg').classList.add('show'); }
+function closeLastOne(){
+  document.getElementById('lastOneDlg').classList.remove('show');
+  if (lastOneAfter){ const f = lastOneAfter; lastOneAfter = null; f(); }
+}
 
 /** 「否」：只关弹窗；下次点准备继续追问 */
 function sessionNo(){ hideSessionEnd(); }
@@ -1863,6 +1883,16 @@ function sessionNo(){ hideSessionEnd(); }
 function sessionYes(){
   hideSessionEnd();
   if (S.authLeft <= 0){ showAuthOut(); return; }
+  if (S.authLeft === 1){
+    // 最后一次：先弹单按钮提醒，确定后再弹清洁提示
+    lastOneAfter = showCleanNext;
+    showLastOne();
+    return;
+  }
+  showCleanNext();
+}
+/** 清洁提示 → 确定 → 新一轮 */
+function showCleanNext(){
   cleanAfter = function(){ startNewCycle(); };
   showCleanNotice();
 }
